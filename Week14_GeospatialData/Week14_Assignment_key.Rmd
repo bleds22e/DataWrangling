@@ -209,3 +209,76 @@ plot(prec_hima, col = prec_cols)
 # Add black polygon with 50% transparency to shade out low-elevation sites
 polys(x = low_elev_poly, col = "black", border = NA, alpha = 0.5)
 ```
+Save your final plot to the correct sub-directory in your RStudio Project.
+
+### 6. OPTIONAL: Making maps with `ggplot` and `tidyterra`
+
+In this exercise, you will recreate your map from Question 5 using `ggplot2` and `tidyterra`.
+
+a. Load the two necessary packages.
+
+b. Using `ggplot()` and `geom_spatraster()`, plot the Himalayan precipitation data. Use a ColorBrewer palette for sequential data (hint: look at `?scale_fill_distiller`) and add a descriptive title with `labs()`.
+
+c. Using `geom_spatvector()`, add the low-elevation polygon from Question 5 to your plot. Shade out the regions below 13,000 feet with a black, 50% transparent fill and no border.
+
+d. Add the peaks from Question 3 to your plot as points, and label each point with the name of the peak (hint: look at `?geom_spatvector_text`).
+
+e. Use `ggsave()` to save this version of you plot to the appropriate sub-directory. Be sure to give it a different name than the plot from Question 5.
+
+```{r}
+# 6a
+# Install tidyterra (only need to do this once)
+# install.packages("tidyterra")
+# Load packages
+library(tidyterra)
+library(ggplot2)
+
+# 6b
+# Plot precipitation raster with a ColorBrewer palette
+# direction = 1 makes darker colors indicate more precipitation
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  labs(title = "Mean annual precipitation (mm)")
+
+# 6c
+# Same plot, adding the low-elevation polygon from 5d
+# fill sets the color, alpha sets transparency, color = NA removes border
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  geom_spatvector(data = low_elev_poly, fill = "black", alpha = 0.5,
+                  color = NA) +
+  labs(title = "Mean annual precipitation (mm) above 13,000 feet")
+
+# 6d
+# Make sure the peaks SpatVector has the same coordinate reference system
+# as the precipitation raster (vect() leaves it blank by default)
+peaks_vect <- vect(peaks, crs = crs(prec_hima))
+
+# Same plot, adding points and labels for the peaks
+# hjust = 0 and nudge_x shift labels to the right of the points
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  geom_spatvector(data = low_elev_poly, fill = "black", alpha = 0.5,
+                  color = NA) +
+  geom_spatvector(data = peaks_vect) +
+  geom_spatvector_text(data = peaks_vect, aes(label = peak),
+                       hjust = 0, nudge_x = 0.5) +
+  labs(title = "Mean annual precipitation (mm) above 13,000 feet")
+```
+
+
+## Turning in Your Assignment
+
+As a reminder, the way that you will be turning in assignments has changed. Instead of turning in a PDF of your assignment, you will now be giving me a link to your GitHub repository.
+
+Before you submit, make sure you've done the following:
+
+1.  Saved all of your code and changes and rendered to `gfm`.
+2.  Committed all of your changes and files.
+3.  Pushed your commit up to GitHub.

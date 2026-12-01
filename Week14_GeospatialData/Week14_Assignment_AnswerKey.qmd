@@ -1,5 +1,5 @@
 ---
-title: "Assignment 9 Answer Key"
+title: "Assignment 14 Answer Key"
 author: "Ellen Bledsoe"
 date: "`r Sys.Date()`"
 format: pdf
@@ -18,20 +18,24 @@ knitr::opts_chunk$set(echo = FALSE)
 library(terra)
 
 # 1b
+print("1b")
 # Read in data with rast
 prec <- rast("image_files/global_precipitation.tif")
 # Print prec raster to see EPSG (4326)
 prec
 
 # 1c
+print("1c")
 # Geographic extent of Himalayas, roughly, is (lat, lon)
 # Top left: 40.37, 69.33
 # Bottom right: 26.93, 97.15
 # ext takes arguments in this order: xmin, xmax, ymin, ymax
 # or, in human: left, right, bottom, top
 hima_ext <- ext(c(69.33, 97.15, 26.93, 40.37))
+hima_ext
 
 # 1d
+print("1d")
 # Crop precipitation to Himalayan extent
 prec_hima <- crop(prec, hima_ext)
 # Print new raster to see extent
@@ -43,20 +47,24 @@ prec_hima
 
 ```{r answers-2}
 # 2a
+print("2a")
 # Plot the cropped precipitation data
 plot(prec_hima)
 
 # 2b
+print("2b")
 # Plot the same data, this time adding a title
 plot(prec_hima, main = "Mean annual precipitation (mm)")
 
 # 2c
+print("2c")
 # Define the palette first, using the topo.colors function
 prec_cols <- topo.colors(n = 50)
 # Plot the map with those new colors
 plot(prec_hima, col = prec_cols)
 
 # 2d
+print("2d")
 # Define palette with hcl.colors, several options from Color Brewer, example
 # below uses Yellow-Green-Blue palette, reversed so blue is highest
 prec_cols <- rev(hcl.colors(n = 50, palette = "YlGnBu"))
@@ -68,21 +76,27 @@ plot(prec_hima, col = prec_cols)
 
 ```{r answer-3}
 # 3a
+print("3a")
 # Create data frame for three peaks
 peaks <- data.frame(peak = c("K2", "Annapurna", "Mount Everest"),
                     lat = c(35.93, 28.53, 28.05),
                     lon = c(76.50, 83.81, 86.91))
+peaks
 
 # 3b
+print("3b")
 # Convert data frame to SpatVector object
 peaks_vect <- vect(peaks)
+peaks_vect
 
 # 3c
+print("3c")
 # Draw base precipitation plot
 plot(prec_hima, col = prec_cols)
 plot(peaks_vect, add = TRUE)
 
 # 3d
+print("3d")
 # Add lines with lines function
 plot(prec_hima, col = prec_cols)
 plot(peaks_vect, add = TRUE)
@@ -94,20 +108,26 @@ text(peaks_vect, labels = "peak", pos = 4)
 
 ```{r answer-4}
 # 4a
+print("4a")
 # Load the data
 elev <- rast("image_files/global_elevation.tif")
 # Print the object to see range of elevations, safe to infer units are meters
 elev
 
 # 4b
+print("4b")
 # 1 foot = 3.28084 meters
 elev <- elev * 3.28084
+elev
 
 # 4c
+print("4c")
 # Crop to same geographic extent as for precipitation data
 elev_hima <- crop(elev, hima_ext)
+elev_hima
 
 # 4d
+print("4d")
 plot(elev_hima)
 ```
 
@@ -119,21 +139,81 @@ plot(elev_hima)
 alpine_min <- 13000
 
 # 5b
+print("5b")
 # Create logical raster of high elevation (TRUE/FALSE)
 elev_alpine <- elev_hima >= alpine_min
 
 # 5c
+print("5c")
 # Convert all TRUE values to NA (want the polygon to shade out areas of low
 # elevation, which are FALSE in this case)
 elev_alpine[elev_alpine] <- NA
+elev_alpine
 
 # 5d
+print("5d")
 # Convert the raster with FALSE values only at places below 13,000 feet
 low_elev_poly <- as.polygons(elev_alpine)
 
 # 5e
+print("5e")
 # Plot the precipitation map
 plot(prec_hima, col = prec_cols)
 # Add black polygon with 50% transparency to shade out low-elevation sites
 polys(x = low_elev_poly, col = "black", border = NA, alpha = 0.5)
 ```
+
+### 6. OPTIONAL: Making maps with `ggplot` and `tidyterra`
+
+```{r}
+# 6a
+# Install tidyterra (only need to do this once)
+# install.packages("tidyterra")
+# Load packages
+library(tidyterra)
+library(ggplot2)
+
+# 6b
+print("6b")
+# Plot precipitation raster with a ColorBrewer palette
+# direction = 1 makes darker colors indicate more precipitation
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  labs(title = "Mean annual precipitation (mm)")
+
+# 6c
+print("6c")
+# Same plot, adding the low-elevation polygon from 5d
+# fill sets the color, alpha sets transparency, color = NA removes border
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  geom_spatvector(data = low_elev_poly, fill = "black", alpha = 0.5,
+                  color = NA) +
+  labs(title = "Mean annual precipitation (mm) above 13,000 feet")
+
+# 6d
+print("6d")
+# Make sure the peaks SpatVector has the same coordinate reference system
+# as the precipitation raster (vect() leaves it blank by default)
+peaks_vect <- vect(peaks, crs = crs(prec_hima))
+peaks_vect
+
+print("6e")
+# Same plot, adding points and labels for the peaks
+# hjust = 0 and nudge_x shift labels to the right of the points
+ggplot() +
+  geom_spatraster(data = prec_hima) +
+  scale_fill_distiller(palette = "YlGnBu", direction = 1,
+                       na.value = "transparent", name = "mm") +
+  geom_spatvector(data = low_elev_poly, fill = "black", alpha = 0.5,
+                  color = NA) +
+  geom_spatvector(data = peaks_vect) +
+  geom_spatvector_text(data = peaks_vect, aes(label = peak),
+                       hjust = 0, nudge_x = 0.5) +
+  labs(title = "Mean annual precipitation (mm) above 13,000 feet")
+```
+
