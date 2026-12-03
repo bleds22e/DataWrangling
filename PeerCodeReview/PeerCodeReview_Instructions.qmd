@@ -1,0 +1,156 @@
+---
+title: "Peer Code Review Instructions"
+author: "Ellen Bledsoe"
+format: pdf
+---
+
+# Assignment Overview
+
+For this assignment, you will conduct a formal **peer code review** of another student’s final project hosted on GitHub. You will assess code for clarity, functionality, organization, and reproducibility, and provide **constructive, actionable feedback**.
+
+The majority of your code review will occur on GitHub (follow the instructions below). In addition, you will submit the completed checklist file to D2L.
+
+**Total Points**: 100
+
+**Due Date**: Wednesday, Dec 9 at midnight MST
+
+------------------------------------------------------------------------
+
+# Assignment Instructions
+
+### 1. Access Your Assigned Peer’s GitHub Repository (5 points)
+
+- Go to your peer's GitHub repository.
+- Fork and clone the repository to your computer (see detailed instructions below).
+- Review the README and folder structure before diving into code.
+
+### 2. Review Code and Submit Comments via GitHub (75 points)
+
+Provide **specific, respectful, and helpful** comments via GitHub.
+
+I recommend using the "Checklist" document as a guide for reviewing the repo.
+
+- Leave at least **8 inline comments, suggestions, or edits** across the project.
+- Be specific. For example, *"Consider renaming this function to clarify its purpose"* is more helpful than "*This is confusing."*
+
+### 3. Submit the Checklist File to D2L (20 points)
+
+In the `PeerCodeReview_Checklist_Reflection.qmd` file, complete the checklist and write 7-10 sentences summarizing your review experience:
+
+- What was done well?
+- What was challenging about this assignment?
+- What did you learn for your own projects?
+- How did you approach constructive feedback?
+
+You do not need to render the checklist file (though you can if you want!).
+
+------------------------------------------------------------------------
+
+## Grading Rubric
+
+| **Category** | **Points** | **Criteria** |
+|-------------------|:-----------------:|----------------------------------|
+| *Repository Access & Setup* | 5 | Repository is successfully forked and cloned. Reviewer created a new branch. |
+| *Clarity & Readability Comments* | 15 | Comments address variable names, structure, and ease of understanding. |
+| *Functionality Comments* | 15 | Reviewer tested code and provided feedback on functionality and outputs. |
+| *Code Organization Comments* | 15 | Feedback includes directory structure and logic of `.qmd` layout. |
+| *Documentation Comments* | 15 | Reviewer comments on README quality and `.qmd` documentation. |
+| *Suggestions for Improvement* | 15 | At least 3 specific, actionable, and constructive suggestions are given. |
+| *Checklist and Reflection* | 20 | Checklist completed and a thoughtful, specific, and complete reflection (7-10 sentences). |
+| **Total** | **100** |  |
+
+------------------------------------------------------------------------
+
+# Step-by-Step Instructions
+
+Follow these steps to complete your peer code review using GitHub. This process uses a **fork-based workflow**. You will fork your peer’s repository, add review comments in your fork, and submit a draft pull request with your feedback.
+
+### Step 1: Fork and Clone the Repository
+
+- Go to your assigned peer’s GitHub repository via the provided link. You should have access (if not, email me!)
+- Click the **Fork** button in the top-right corner to create your own copy of their repository under your GitHub account.
+
+![](images/01_fork_button.png){width="75%" fig-align="center"}
+
+- Make sure you create the "forked" repo in your own personal account, not in the class organization!
+
+![](images/02_create_fork.png){width="75%" fig-align="center"}
+
+- Once you have successfully forked the repo, you should have a copy of your peer's repo in your personal GitHub account.
+
+![](images/03_forked_repo.png){width="75%" fig-align="center"}
+
+- On your forked copy, click the green **Code** button and copy the URL.
+
+![](images/04_clone_fork.png){width="75%" fig-align="center"}
+
+- You can now proceed to create an RStudio Project linked to your forked version of the repository as you would with any Github repository.
+- In RStudio: Go to *File \> New Project \> Version Control \> Git*, paste the URL, and choose a folder.
+
+![](images/05_create_new_project.png){width="49%"} ![](images/06_version_control.png){width="49%"}
+
+- You should now have your own local copy of your fork of your peer's final project repo.
+
+![](images/07_new_project_fork.png){width="75%" fig-align="center"}
+
+### Step 2: Add Comments to the Code
+
+You should leave at least **eight comments** during your review.
+
+1.  Open the cloned project.
+2.  Leave review notes using comments (for example, lines that begin with “REVIEW:”).
+3.  Save the files after adding your comments.
+
+![](images/08_edit_code_add_comments.png){width="75%" fig-align="center"}
+
+![](images/09_add_text.png){width="75%" fig-align="center"}
+
+### Step 3: Commit and Push Your Changes
+
+- Save the comments or edits to the files.
+- Commit and push your comments and edits
+  - Use the Git pane to stage and commit the changes.
+  - Write a brief commit message like “Peer review comments.”
+  - Push the changes to your forked GitHub repository (push normally).
+- Repeat this process as many times as needed.
+
+![](images/10_commit_push.png){width="75%" fig-align="center"}
+
+### Step 4: Create a Pull Request to Submit Your Review
+
+Once you have completed your comments:
+
+- Go to your **forked repository** on GitHub and click on the "Contribute" button.
+
+![](images/11_contribute.png){width="75%" fig-align="center"}
+
+- Select "Open pull request."
+
+![](images/12_open_PR.png){width="75%" fig-align="center"}
+
+- Confirm that:
+  - The *base* repository is your peer’s/the class organization's (e.g., `DataWrangling-Fall2025/project`).
+  - The *head* repository is your fork (e.g., `yourusername/project`).
+- Write a short summary of your review in the pull request description.
+- Include the "3 actionable suggestions" from your review (and any other notes not included in the code).
+- Click on the downward arrow on the right side of the **"Create pull request"** button and select "Create draft pull request."
+
+![](images/13_draft_PR.png){width="75%" fig-align="center"}
+
+::: callout-important
+### Important Note!
+
+You are submitting comments and suggestions only. Do NOT merge the pull request.
+:::
+
+If you and/or you peer want to have further discussion about any of the comments or suggestions, you can use the "Conversation" and "Files Changed" tabs.
+
+![](images/14_PR_conversation.png){width="49%"} ![](images/15_PR_comments.png){width="49%"}
+
+::: callout-note
+### What do I do with the Peer Review Pull Request in my own repo?
+
+What you do with the pull request comments you get on your final project repo is completely up to you!
+
+Unfortunately, you can't pick and choose which parts you want to merge and those you don't. There is no need to "merge" the pull request unless you want to. But definitely read the feedback and apply whatever makes sense for you.
+:::
