@@ -1,0 +1,51 @@
+---
+title: "How to Use `ghclass`"
+format: gfm
+editor: visual
+---
+
+## Using `ghclass` in Data Wrangling
+
+This is a quick and dirty working document for utilizing the `ghclass` package. Much more documentation can be found [here](https://rundel.github.io/ghclass/articles/ghclass.html).
+
+## Getting Started
+
+Ensure the package is installed and loaded.
+
+```{r}
+#remotes::install_github("rundel/ghclass")
+library(ghclass)
+```
+
+### PAT Permissions
+
+Run the following line of code to confirm that your PAT has authorization for the recommended scopes. All should = TRUE.
+
+```{r}
+github_token_sitrep()
+```
+
+## Collecting Student Work
+
+This assumes that you have a GitHub organization for the class.
+
+Use `local_repo_clone()` to clone all of the repos in the org onto your local computer.
+
+If you already have a copy of the repos locally, use `local_repo_pull()`.
+
+```{r}
+# check list of repos
+org_repos("RNR-DataWrangling-Fall2026")
+
+# clone locally
+# local_repo_clone(
+#   repo = org_repos("RNR-DataWrangling-Fall2026"),
+#   local_path = "../../DataWrangling_ClassRepos/2026_fall/"
+# )
+
+# clone locally
+local_repo_pull(
+  repo = org_repos("RNR-DataWrangling-Fall2026"),
+  local_path = "../../DataWrangling_ClassRepos/2026_fall/"
+)
+```
