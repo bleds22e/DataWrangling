@@ -15,6 +15,8 @@ Ensure the package is installed and loaded.
 ```{r}
 #remotes::install_github("rundel/ghclass")
 library(ghclass)
+library(dplyr)
+library(stringr)
 ```
 
 ### PAT Permissions
@@ -27,25 +29,78 @@ github_token_sitrep()
 
 ## Collecting Student Work
 
-This assumes that you have a GitHub organization for the class.
+This assumes that you have a GitHub organization for the class. Create an object with that name for reference.
+
+```{r}
+github_org <- "RNR-DataWrangling-Fall2026"
+```
 
 Use `local_repo_clone()` to clone all of the repos in the org onto your local computer.
+
+```{r}
+local_dir <- "../../DataWrangling_Fall2026_repos/"
+```
 
 If you already have a copy of the repos locally, use `local_repo_pull()`.
 
 ```{r}
 # check list of repos
-org_repos("RNR-DataWrangling-Fall2026")
+org_repos(github_org)
 
 # clone locally
 # local_repo_clone(
-#   repo = org_repos("RNR-DataWrangling-Fall2026"),
-#   local_path = "../../DataWrangling_ClassRepos/2026_fall/"
+#   repo = org_repos(github_org),
+#   local_path = local_dir
 # )
 
 # clone locally
 local_repo_pull(
-  repo = org_repos("RNR-DataWrangling-Fall2026"),
-  local_path = "../../DataWrangling_ClassRepos/2026_fall/"
+  repo_dir = local_dir
 )
 ```
+
+#### How do I check for new repos?
+
+We can use the `org_repos` function and `list.dirs` to create vectors with the repo names.
+
+```{r}
+# repos in the GitHub org
+org_repos <- org_repos(github_org)
+
+# repos in the local folder
+current_repos <- list.dirs(local_dir, full.names = FALSE, recursive = FALSE) %>% 
+  str_c(github_org, ., sep = "/") # update list of files to include the github org
+```
+
+Use `set.diff()` to find discrepancies
+
+```{r}
+missing_repos <- setdiff(org_repos, current_repos)
+```
+
+Now we can use `local_repo_clone` to clone them into the correct location
+
+```{r}
+local_repo_clone(
+  repo = missing_repos,
+  local_path = local_dir
+)
+```
+
+### Cloning Repos Outside of the Org
+
+If students make their repos outside of the class org, this is how to clone them.
+
+```{r}
+# make a list of the repos
+outside_org_repos <- c("Walsair/Walser_DataWrangling",
+                       "Walsair/Walser_FinalProj")
+
+# clone repos from outside the org
+# local_repo_clone(
+#   repo = outside_org_repos,
+#   local_path = local_dir
+# )
+```
+
+Thankfully, once you have the repos in your local dir, using `local_repo_pull()` will pull commits from all repos regardless of org (I think...)
