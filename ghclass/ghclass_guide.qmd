@@ -57,6 +57,10 @@ org_repos(github_org)
 local_repo_pull(
   repo_dir = local_dir
 )
+
+# you might have to run this several times to make sure everything is up-to-date
+# sometimes the connection times out; as more repos are "already up to date",
+# it generally seems to improve
 ```
 
 #### How do I check for new repos?
