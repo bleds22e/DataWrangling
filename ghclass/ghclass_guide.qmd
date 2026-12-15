@@ -38,7 +38,8 @@ github_org <- "RNR-DataWrangling-Fall2026"
 Use `local_repo_clone()` to clone all of the repos in the org onto your local computer.
 
 ```{r}
-local_dir <- "../../DataWrangling_Fall2026_repos/"
+#local_dir <- "../../DataWrangling_Fall2026_repos/"
+local_dir <- "../../DataWrangling_ClassRepos/2026_fall/"
 ```
 
 If you already have a copy of the repos locally, use `local_repo_pull()`.
@@ -101,10 +102,10 @@ outside_org_repos <- c("Walsair/Walser_DataWrangling",
                        "Walsair/Walser_FinalProj")
 
 # clone repos from outside the org
-# local_repo_clone(
-#   repo = outside_org_repos,
-#   local_path = local_dir
-# )
+local_repo_clone(
+  repo = outside_org_repos,
+  local_path = local_dir
+)
 ```
 
 Thankfully, once you have the repos in your local dir, using `local_repo_pull()` will pull commits from all repos regardless of org (I think...)
